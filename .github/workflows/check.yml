@@ -13,7 +13,7 @@ jobs:
           cache: npm
       - run: docker compose up -d --build
       - run: npm ci
-      - run: curl --retry 20 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8000/health
+      - run: curl --retry 20 --retry-all-errors --retry-delay 2 -fsS http://127.0.0.1:8000/health
       - run: node --test tests/discovery.test.mjs
       - run: npm run check -w mobile
       - run: npm run build -w web
