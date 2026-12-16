@@ -22,4 +22,4 @@ See [status](docs/STATUS.md) and [QA](docs/QA-MATRIX.md).
 
 ## API image
 
-The Publish core API workflow tests the image on main before pushing to GitHub Container Registry. Use `docker pull ghcr.io/creationsn/heybrighty-api:latest` or replace latest with the full published commit SHA. Private packages require registry access. Supply DATABASE_URL at runtime. The image contains no database or sample records.
+The Publish core API workflow tests the image on main before pushing to GitHub Container Registry. Use `docker pull ghcr.io/creationsn/heybrighty/core-api:latest` or replace latest with the full published commit SHA. Private packages require registry access. Supply DATABASE_URL at runtime. The image contains no database or sample records.

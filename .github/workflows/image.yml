@@ -17,7 +17,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
-      IMAGE: ghcr.io/creationsn/heybrighty-api
+      IMAGE: ghcr.io/creationsn/heybrighty/core-api
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,6 +34,7 @@ jobs:
           node --test tests/discovery.test.mjs
           docker compose exec -T db psql -U postgres -v ON_ERROR_STOP=1 < tests/permissions.sql
       - name: Publish tested image
+        id: publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -42,3 +43,12 @@ jobs:
           docker push "$IMAGE:$GITHUB_SHA"
           docker tag heybrighty-dev-api "$IMAGE:latest"
           docker push "$IMAGE:latest"
+      - name: Save tested image if registry upload fails
+        if: failure() && steps.publish.outcome == 'failure'
+        run: docker save "$IMAGE:$GITHUB_SHA" | gzip > core-api.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: failure() && steps.publish.outcome == 'failure'
+        with:
+          name: core-api-docker
+          path: core-api.tar.gz
+          retention-days: 7
