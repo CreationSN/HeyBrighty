@@ -1,0 +1,1 @@
+{"expo":{"name":"HeyBrighty","slug":"heybrighty","scheme":"heybrightydev","plugins":["expo-router"],"ios":{"bundleIdentifier":"dev.heybrighty.mobile"},"android":{"package":"dev.heybrighty.mobile"}}}

@@ -1,0 +1,7 @@
+{
+  "name": "heybrighty",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ]
+}

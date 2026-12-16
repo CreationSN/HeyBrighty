@@ -1,0 +1,19 @@
+{
+  "name": "web",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3",
+    "@types/node": "^24",
+    "@types/react-dom": "^19"
+  }
+}

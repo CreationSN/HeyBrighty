@@ -1,0 +1,28 @@
+name: heybrighty-dev
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_PASSWORD: local_only
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./db/migrations:/migrations:ro
+      - ./db/dev.sql:/dev.sql:ro
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", "postgres"]
+      interval: 3s
+      retries: 20
+  api:
+    build: services/core-api
+    environment:
+      DATABASE_URL: postgresql://local_api:dev_only@db/postgres
+    depends_on:
+      db:
+        condition: service_healthy
+    ports: ["127.0.0.1:8000:8000"]
+  mail:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:8025:8025"]
+volumes:
+  data:
