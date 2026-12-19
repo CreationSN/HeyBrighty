@@ -11,10 +11,10 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: docker compose up -d --build
+      - run: docker compose --profile demo up -d --build --wait
       - run: npm ci
       - run: curl --retry 20 --retry-all-errors --retry-delay 2 -fsS http://127.0.0.1:8000/health
-      - run: node --test tests/discovery.test.mjs
+      - run: node --test --test-concurrency=1 tests/*.test.mjs
       - run: npm run check -w mobile
       - run: npm run build -w web
       - run: docker compose exec -T db psql -U postgres -v ON_ERROR_STOP=1 < tests/permissions.sql

@@ -1,2 +1,12 @@
 \i /migrations/001.sql
+\i /migrations/002.sql
+\i /migrations/003.sql
+\i /migrations/004.sql
+\i /migrations/005.sql
+\i /migrations/006.sql
+\i /migrations/007.sql
+\i /migrations/008.sql
+\i /migrations/009.sql
+\i /migrations/010.sql
+\i /migrations/011.sql
 \i /dev.sql

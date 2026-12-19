@@ -1,1 +1,48 @@
-{"expo":{"name":"HeyBrighty","slug":"heybrighty","scheme":"heybrightydev","plugins":["expo-router"],"ios":{"bundleIdentifier":"dev.heybrighty.mobile"},"android":{"package":"dev.heybrighty.mobile"}}}
+{
+  "expo": {
+    "name": "HeyBrighty",
+    "slug": "heybrighty",
+    "scheme": "heybrightydev",
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Find published businesses near you."
+        }
+      ],
+      "expo-notifications",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Scan HeyBrighty loyalty codes.",
+          "recordAudioAndroid": false
+        }
+      ]
+    ],
+    "ios": {
+      "bundleIdentifier": "dev.heybrighty.mobile",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "HeyBrighty connects to local development services.",
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true,
+          "NSExceptionDomains": {
+            "localhost": {
+              "NSExceptionAllowsInsecureHTTPLoads": true
+            }
+          }
+        }
+      }
+    },
+    "android": {
+      "package": "dev.heybrighty.mobile",
+      "usesCleartextTraffic": true,
+      "permissions": [
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ]
+    },
+    "userInterfaceStyle": "automatic"
+  }
+}

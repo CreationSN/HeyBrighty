@@ -1,0 +1,17 @@
+body{background:var(--background);color:var(--text);font:1rem/1.5 system-ui;margin:0}
+main{max-width:680px;margin:auto;padding:clamp(20px,6vw,56px) 20px}
+a,strong{color:var(--primary)}
+strong{display:flex;align-items:center;gap:12px;font-size:1.45rem;letter-spacing:-.04em}
+img{border-radius:13px}
+button,input{font:inherit;border-radius:14px;padding:14px}
+form input{background:var(--input);color:var(--text);border:1px solid var(--outline);flex:1;min-width:0}
+input::placeholder{color:var(--muted);opacity:1}
+button{background:var(--button);color:var(--onButton);border:0;font-weight:650;cursor:pointer}
+article{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;margin-top:16px}
+article p{color:var(--secondaryText);margin:6px 0}
+fieldset{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0;border:0;padding:0}
+legend{font-weight:650;margin-bottom:10px}
+label{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;flex:auto;background:var(--surface);border:1px solid var(--outline);border-radius:14px;padding:0 12px}
+label:has(:checked){background:var(--elevated);color:var(--primary);border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+input[type=radio]{accent-color:var(--primary);height:16px;width:16px;margin:0}
+:focus-visible{outline:3px solid var(--information);outline-offset:3px}

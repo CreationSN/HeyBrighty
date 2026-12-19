@@ -17,12 +17,57 @@ services:
     build: services/core-api
     environment:
       DATABASE_URL: postgresql://local_api:dev_only@db/postgres
+      MAIL_HOST: mail
+      MAIL_PORT: "1025"
+      CORS_ORIGINS: "${CORS_ORIGINS:-*}"
+      PUBLIC_APP_URL: "${PUBLIC_APP_URL:-http://localhost:3000}"
     depends_on:
       db:
         condition: service_healthy
-    ports: ["127.0.0.1:8000:8000"]
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; raise SystemExit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status == 200 else 1)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  demo-db:
+    image: pgvector/pgvector:pg17
+    profiles: ["demo"]
+    environment:
+      POSTGRES_PASSWORD: local_only
+    volumes:
+      - demo_data:/var/lib/postgresql/data
+      - ./db/migrations:/migrations:ro
+      - ./db/dev.sql:/dev.sql:ro
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/demo.sql:/docker-entrypoint-initdb.d/02-demo.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", "postgres"]
+      interval: 3s
+      retries: 20
+  demo-api:
+    build: services/core-api
+    profiles: ["demo"]
+    environment:
+      DATABASE_URL: postgresql://local_api:dev_only@demo-db/postgres
+      MAIL_HOST: mail
+      MAIL_PORT: "1025"
+      CORS_ORIGINS: "${CORS_ORIGINS:-*}"
+      PUBLIC_APP_URL: "${PUBLIC_APP_URL:-http://localhost:3000}"
+      APP_ENV: demo
+      DEMO_MODE: "1"
+    depends_on:
+      demo-db:
+        condition: service_healthy
+    ports: ["8001:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; raise SystemExit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status == 200 else 1)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
   mail:
     image: axllent/mailpit:latest
-    ports: ["127.0.0.1:8025:8025"]
+    ports: ["127.0.0.1:8026:8025"]
 volumes:
   data:
+  demo_data:

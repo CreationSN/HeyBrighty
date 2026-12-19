@@ -1,0 +1,495 @@
+{
+  "info": {
+    "name": "HeyBrighty API",
+    "description": "Implemented local API endpoints. Start services with docker compose and use Mailpit for local email verification.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://127.0.0.1:8000"},
+    {"key": "email", "value": "owner@example.fi"},
+    {"key": "code", "value": ""},
+    {"key": "token", "value": ""},
+    {"key": "businessId", "value": ""},
+    {"key": "locationId", "value": ""},
+    {"key": "programId", "value": ""},
+    {"key": "scanToken", "value": ""},
+    {"key": "rewardId", "value": ""},
+    {"key": "campaignId", "value": ""},
+    {"key": "conversationId", "value": ""},
+    {"key": "inboxId", "value": ""},
+    {"key": "deviceId", "value": ""},
+    {"key": "sessionId", "value": ""},
+    {"key": "locationSlug", "value": ""},
+    {"key": "invitationId", "value": ""},
+    {"key": "userId", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "Health and discovery",
+      "item": [
+        {
+          "name": "Health (includes database)",
+          "request": {"method": "GET", "url": "{{baseUrl}}/health"}
+        },
+        {
+          "name": "Discover published businesses (Finnish)",
+          "request": {"method": "GET", "url": "{{baseUrl}}/v1/discover?lang=fi&q="}
+        },
+        {
+          "name": "Search published businesses",
+          "request": {"method": "GET", "url": "{{baseUrl}}/v1/discover?lang=en&q=coffee"}
+        }
+      ]
+    },
+    {
+      "name": "Authentication and account",
+      "item": [
+        {
+          "name": "Register / request code",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"email\":\"{{email}}\"}"},
+            "url": "{{baseUrl}}/v1/auth/register"
+          }
+        },
+        {
+          "name": "Verify code",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"email\":\"{{email}}\",\"code\":\"{{code}}\"}"},
+            "url": "{{baseUrl}}/v1/auth/verify"
+          }
+        },
+        {
+          "name": "Login / request code",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"email\":\"{{email}}\"}"},
+            "url": "{{baseUrl}}/v1/auth/login"
+          }
+        },
+        {
+          "name": "Account recovery / request code",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"email\":\"{{email}}\"}"},
+            "url": "{{baseUrl}}/v1/auth/recovery"
+          }
+        },
+        {
+          "name": "Current account",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/me"
+          }
+        },
+        {
+          "name": "Update profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {"mode": "raw", "raw": "{\"display_name\":\"Pilot owner\"}"},
+            "url": "{{baseUrl}}/v1/me/profile"
+          }
+        },
+        {
+          "name": "Update preferences",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {"mode": "raw", "raw": "{\"language\":\"fi\",\"time_zone\":\"Europe/Helsinki\"}"},
+            "url": "{{baseUrl}}/v1/me/preferences"
+          }
+        },
+        {
+          "name": "Export account data",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/me/export"
+          }
+        },
+        {
+          "name": "Refresh current session",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/auth/refresh"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Businesses, locations and team",
+      "item": [
+        {
+          "name": "Create business",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {"mode": "raw", "raw": "{\"name\":\"Pilot Café\",\"description\":\"Local pilot\"}"},
+            "url": "{{baseUrl}}/v1/businesses"
+          }
+        },
+        {
+          "name": "List my businesses",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/businesses"
+          }
+        },
+        {
+          "name": "Add location",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Kuopio Centre\",\"address\":\"Example Street 1\",\"city\":\"Kuopio\",\"country\":\"FI\",\"time_zone\":\"Europe/Helsinki\"}"
+            },
+            "url": "{{baseUrl}}/v1/businesses/{{businessId}}/locations"
+          }
+        },
+        {
+          "name": "Set weekly opening hours",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[{\"weekday\":0,\"closed\":false,\"opens_at\":\"09:00\",\"closes_at\":\"17:00\"}]"
+            },
+            "url": "{{baseUrl}}/v1/businesses/{{businessId}}/locations/{{locationId}}/hours"
+          }
+        },
+        {
+          "name": "Invite staff",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {"mode": "raw", "raw": "{\"email\":\"staff@example.fi\",\"role\":\"staff\"}"},
+            "url": "{{baseUrl}}/v1/businesses/{{businessId}}/invitations"
+          }
+        },
+        {
+          "name": "List team",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/businesses/{{businessId}}/team"
+          }
+        },
+        {
+          "name": "Transfer business ownership",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {"mode": "raw", "raw": "{\"new_owner_user_id\":\"{{userId}}\",\"confirm\":true}"},
+            "url": "{{baseUrl}}/v1/businesses/{{businessId}}/transfer-ownership"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Loyalty, wallet and QR",
+      "item": [
+        {
+          "name": "Create loyalty program",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {"mode": "raw", "raw": "{\"name\":\"Coffee card\",\"stamp_target\":10,\"max_stamps_per_visit\":2,\"reward_title_fi\":\"Ilmainen kahvi\",\"reward_title_en\":\"Free coffee\"}"},
+            "url": "{{baseUrl}}/v1/businesses/{{businessId}}/programs"
+          }
+        },
+        {
+          "name": "Join a loyalty program",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {"mode": "raw", "raw": "{\"program_id\":\"{{programId}}\",\"marketing_consent\":false}"},
+            "url": "{{baseUrl}}/v1/memberships"
+          }
+        },
+        {
+          "name": "Get wallet",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/me/wallet"
+          }
+        },
+        {
+          "name": "Get wallet transactions",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/me/wallet/transactions"
+          }
+        },
+        {
+          "name": "Create earn scan token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {"mode": "raw", "raw": "{\"purpose\":\"earn\",\"location_id\":\"{{locationId}}\",\"program_id\":\"{{programId}}\"}"},
+            "url": "{{baseUrl}}/v1/scan-tokens"
+          }
+        },
+        {
+          "name": "Preview QR scan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {"mode": "raw", "raw": "{\"token\":\"{{scanToken}}\"}"},
+            "url": "{{baseUrl}}/v1/scans/preview"
+          }
+        },
+        {
+          "name": "Issue stamps",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Idempotency-Key", "value": "postman-visit-1"}
+            ],
+            "body": {"mode": "raw", "raw": "{\"token\":\"{{scanToken}}\",\"purchase_reference\":\"postman-visit-1\",\"stamp_count\":1}"},
+            "url": "{{baseUrl}}/v1/stamps"
+          }
+        },
+        {
+          "name": "Redeem reward",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Idempotency-Key", "value": "postman-redemption-1"}
+            ],
+            "body": {"mode": "raw", "raw": "{\"token\":\"{{scanToken}}\"}"},
+            "url": "{{baseUrl}}/v1/rewards/{{rewardId}}/redeem"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Campaigns, analytics and Brighty",
+      "item": [
+        {
+          "name": "Create campaign draft",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {"mode": "raw", "raw": "{\"business_id\":\"{{businessId}}\",\"title_fi\":\"Tervetuloa\",\"title_en\":\"Welcome\",\"message_fi\":\"Tule käymään.\",\"message_en\":\"Come visit.\",\"offer_fi\":\"Yksi lisäleima.\",\"offer_en\":\"One bonus stamp.\",\"audience_type\":\"all_consented\"}"},
+            "url": "{{baseUrl}}/v1/campaigns"
+          }
+        },
+        {
+          "name": "Approve campaign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {"mode": "raw", "raw": "{\"confirm\":true}"},
+            "url": "{{baseUrl}}/v1/campaigns/{{campaignId}}/approve"
+          }
+        },
+        {
+          "name": "Campaign results",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/campaigns/{{campaignId}}/results"
+          }
+        },
+        {
+          "name": "Business metrics",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/businesses/{{businessId}}/metrics"
+          }
+        },
+        {
+          "name": "Business SEO suggestions",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/businesses/{{businessId}}/seo"
+          }
+        },
+        {
+          "name": "Generate daily report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {"mode": "raw", "raw": "{\"business_id\":\"{{businessId}}\",\"locale\":\"en\"}"},
+            "url": "{{baseUrl}}/v1/ai-reports"
+          }
+        },
+        {
+          "name": "Chat with Brighty",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {"mode": "raw", "raw": "{\"business_id\":\"{{businessId}}\",\"message\":\"Summarize recent activity\",\"locale\":\"en\"}"},
+            "url": "{{baseUrl}}/v1/chat"
+          }
+        },
+        {
+          "name": "Read Brighty conversation",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/conversations/{{conversationId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Privacy and notifications",
+      "item": [
+        {
+          "name": "Record marketing consent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {"mode": "raw", "raw": "{\"purpose\":\"marketing\",\"granted\":false,\"policy_version\":\"pilot-1\"}"},
+            "url": "{{baseUrl}}/v1/me/consents"
+          }
+        },
+        {
+          "name": "Get inbox",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/me/inbox"
+          }
+        },
+        {
+          "name": "Mark inbox message read",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/me/inbox/{{inboxId}}/read"
+          }
+        },
+        {
+          "name": "List active sessions",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/sessions"
+          }
+        },
+        {
+          "name": "Revoke session",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/sessions/{{sessionId}}"
+          }
+        },
+        {
+          "name": "Unregister device",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/devices/{{deviceId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Administration",
+      "item": [
+        {
+          "name": "Admin health",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/admin/health"
+          }
+        },
+        {
+          "name": "Admin audit",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/admin/audit"
+          }
+        },
+        {
+          "name": "Admin operations",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": "{{baseUrl}}/v1/admin/operations"
+          }
+        }
+      ]
+    }
+  ]
+}
